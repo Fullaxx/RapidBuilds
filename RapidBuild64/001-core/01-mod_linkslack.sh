@@ -134,6 +134,8 @@ linkpackage ${SLACKPKGDIR}/n/network-scripts-*.txz
 linkpackage ${SLACKPKGDIR}/n/net-tools-*.txz
 linkpackage ${SLACKPKGDIR}/n/ntp-*.txz
 linkpackage ${SLACKPKGDIR}/n/openssh-*.txz
+linkpackage ${SLACKPKGDIR}/l/libfido2-*.txz # usr/libexec/ssh-sk-helper needs libfido2
+linkpackage ${SLACKPKGDIR}/l/libcbor-*.txz # libfido2 needs libcbor
 linkpackage ${SLACKPKGDIR}/n/libmnl-*.txz
 linkpackage ${SLACKPKGDIR}/n/libtirpc-*.txz #pam needs libtirpc
 

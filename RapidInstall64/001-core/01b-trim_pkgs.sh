@@ -24,7 +24,7 @@ rm kbd-*.txz
 rm libssh2-*.txz
 rm mpfr-*.txz
 rm ncurses-*.txz
-rm openssh-*.txz
+rm openssh-*.txz libfido2-*.txz libcbor-*.txz
 rm popt-*.txz
 # rm reiserfsprogs-*.txz - Removed as of Wed Sep 17 22:13:56 UTC 2025
 rm screen-*.txz
