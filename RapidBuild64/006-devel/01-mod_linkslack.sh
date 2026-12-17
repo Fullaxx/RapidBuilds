@@ -108,6 +108,10 @@ if [ "${INCINTLTOOL}" == "Y" ]; then
   linkpackage ${SLACKPKGDIR}/d/intltool-*.txz
 fi
 
+if [ "${INCLIBGITTWO}" == "Y" ]; then
+  linkpackage ${SLACKPKGDIR}/l/libgit2-*.txz
+fi
+
 if [ "${INCLIBTOOL}" == "Y" ]; then
   linkpackage ${SLACKPKGDIR}/d/libtool-*.txz
 fi
