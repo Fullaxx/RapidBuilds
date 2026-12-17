@@ -9,9 +9,9 @@ if [ ! -e ${PATCHESDIR}  ]; then
   exit 1
 fi
 
-PATCHFILE="${PATCHESDIR}/sshd-250416.diff"
-if [ -f ${DIR}/etc/rc.d/rc.sshd -a -r ${PATCHFILE} ]; then
-  patch ${DIR}/etc/rc.d/rc.sshd < ${PATCHFILE}
+PATCHFILE="${PATCHESDIR}/sshd-261217.diff"
+if [ -f ${DIR}/etc/rc.d/rc.sshd ] && [ -r ${PATCHFILE} ]; then
+  patch ${DIR}/etc/rc.d/rc.sshd ${PATCHFILE}
 fi
 
 # SSHD server config defaults
@@ -32,7 +32,7 @@ if [ -f ${DIR}/etc/ssh/ssh_config ]; then
   # echo "Compression no" >> ${DIR}/etc/ssh/ssh_config (this is default)
   echo "ForwardX11 yes" >> ${DIR}/etc/ssh/ssh_config
   echo "ForwardX11Trusted yes" >> ${DIR}/etc/ssh/ssh_config
-  echo "#ServerAliveInterval 20" >> ${DIR}/etc/ssh/ssh_config
-  echo "#ServerAliveCountMax 3" >> ${DIR}/etc/ssh/ssh_config
+  echo "#ServerAliveInterval 3" >> ${DIR}/etc/ssh/ssh_config
+  echo "#ServerAliveCountMax 2" >> ${DIR}/etc/ssh/ssh_config
   # echo "#ProxyCommand corkscrew squid.proxy.org 80 %h %p" >> ${DIR}/etc/ssh/ssh_config
 fi

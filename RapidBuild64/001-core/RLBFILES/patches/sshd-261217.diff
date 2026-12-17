@@ -1,0 +1,29 @@
+--- rc.sshd	2026-12-07 21:53:19.000000000 +0000
++++ rc.sshd.new	2026-12-17 12:30:37.380257478 +0000
+@@ -9,24 +9,14 @@
+ sshd_start() {
+   # Create host keys if needed.
+   if [ ! -f /etc/ssh/ssh_host_rsa_key ]; then
+-    /usr/bin/ssh-keygen -t rsa -f /etc/ssh/ssh_host_rsa_key -N ''
++    /usr/bin/ssh-keygen -t rsa -b 8192 -f /etc/ssh/ssh_host_rsa_key -N ''
+   fi
+   if [ ! -f /etc/ssh/ssh_host_ecdsa_key ]; then
+-    /usr/bin/ssh-keygen -t ecdsa -f /etc/ssh/ssh_host_ecdsa_key -N ''
++    /usr/bin/ssh-keygen -t ecdsa -b 521 -f /etc/ssh/ssh_host_ecdsa_key -N ''
+   fi
+   if [ ! -f /etc/ssh/ssh_host_ed25519_key ]; then
+     /usr/bin/ssh-keygen -t ed25519 -f /etc/ssh/ssh_host_ed25519_key -N ''
+   fi
+-  # OpenSSH 10.4 introduced the ssh_host_mldsa44_ed25519_key using a
+-  # preliminary format that's no longer loadable starting with OpenSSH
+-  # 10.6. If we detect this preliminary key format, move the existing
+-  # broken keys so that they'll be regenerated in the supported format.
+-  if grep -q ssh-mldsa44-ed25519@openssh.com /etc/ssh/ssh_host_mldsa44_ed25519_key.pub ; then
+-    # Broken format detected. Move the keys:
+-    mkdir -p /etc/ssh/mldsa44_ed25519-broken-preliminary-format
+-    mv /etc/ssh/ssh_host_mldsa44_ed25519_key /etc/ssh/mldsa44_ed25519-broken-preliminary-format
+-    mv /etc/ssh/ssh_host_mldsa44_ed25519_key.pub /etc/ssh/mldsa44_ed25519-broken-preliminary-format
+-  fi
+   if [ ! -f /etc/ssh/ssh_host_mldsa44_ed25519_key ]; then
+     /usr/bin/ssh-keygen -t mldsa44-ed25519 -f /etc/ssh/ssh_host_mldsa44_ed25519_key -N ''
+   fi
