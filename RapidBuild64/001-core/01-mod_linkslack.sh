@@ -89,6 +89,7 @@ linkpackage ${SLACKPKGDIR}/a/inih-*.txz
 linkpackage ${SLACKPKGDIR}/ap/xfsdump-*.txz
 
 linkpackage ${SLACKPKGDIR}/ap/htop-*.txz
+linkpackage ${SLACKPKGDIR}/ap/kexec-tools-*.txz
 linkpackage ${SLACKPKGDIR}/ap/lsof-*.txz
 linkpackage ${SLACKPKGDIR}/ap/lsscsi-*.txz
 linkpackage ${SLACKPKGDIR}/ap/nano-*.txz
